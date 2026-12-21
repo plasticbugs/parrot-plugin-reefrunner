@@ -8,14 +8,14 @@
 typedef struct {
     int16_t sx, sy;             // the stick, -4096..4096 each way (Q12), y up
     bool fire, bomb, boost, brake, spin;        // held now
-    bool pause, roll, numbers;  // pressed since the last step
+    bool pause, roll, numbers, invert;  // pressed since the last step
 } game_in_t;
 
 enum { GS_TITLE, GS_PLAY, GS_DEAD, GS_OVER, GS_CLEAR };
 
 typedef struct {
     int state;
-    bool paused, roll_on, numbers;
+    bool paused, roll_on, numbers, invert_on;  // invert_on: up and down swapped
     uint32_t score, best, frames;   // frames: steps since the run began
     int shield, bombs;
     int boss_hp;                // -1 before the boss

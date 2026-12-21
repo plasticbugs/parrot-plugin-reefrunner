@@ -71,13 +71,18 @@ static obj_t *spawn(int type, int model, int32_t x, int32_t y, int32_t z) {
     return NULL;
 }
 
-static void explode(int32_t x, int32_t y, int32_t z, int32_t r, int len) {
+// an explosion's look with no sound (a ring's sparkle); true when there was room for it
+static bool sparkle(int32_t x, int32_t y, int32_t z, int32_t r, int len) {
     for (int i = 0; i < MAXBOOM; i++)
         if (!boom[i].len) {
             boom[i] = (boom_t){x, y, z, r, 0, (int16_t)len};
-            if (r >= M(3)) sound_event(len >= 40 ? SND_BIGBOOM : SND_BOOM);
-            return;
+            return true;
         }
+    return false;
+}
+
+static void explode(int32_t x, int32_t y, int32_t z, int32_t r, int len) {
+    if (sparkle(x, y, z, r, len) && r >= M(3)) sound_event(len >= 40 ? SND_BIGBOOM : SND_BOOM);
 }
 
 static void enemy_shot(int32_t x, int32_t y, int32_t z, int32_t speed) {
@@ -214,10 +219,10 @@ void game_init(void) {
     static bool built;
     if (!built) { models_init(); built = true; }
     const uint32_t best = game_info.best, runs = game_info.runs, deaths = game_info.deaths, clears = game_info.clears;
-    const bool roll = game_info.roll_on, numbers = game_info.numbers;
+    const bool roll = game_info.roll_on, numbers = game_info.numbers, invert = game_info.invert_on;
     memset(&game_info, 0, sizeof game_info);
     game_info.best = best; game_info.runs = runs; game_info.deaths = deaths; game_info.clears = clears;
-    game_info.roll_on = roll; game_info.numbers = numbers;
+    game_info.roll_on = roll; game_info.numbers = numbers; game_info.invert_on = invert;
     reset_world();
     game_info.state = GS_TITLE;
 }
@@ -297,7 +302,7 @@ static void burst(int32_t x, int32_t y, int32_t z) {
 
 static void skiff_step(const game_in_t *in) {
     const bool flying = game_info.state == GS_PLAY || game_info.state == GS_TITLE;
-    int32_t sx = in->sx, sy = in->sy;
+    int32_t sx = in->sx, sy = game_info.invert_on ? -in->sy : in->sy;    // inverted: up dives, down climbs
     if (game_info.state == GS_TITLE) {                      // the title: it cruises by itself
         sx = (int32_t)(fx3_sin((uint16_t)(game_info.frames * 90)) / 12);
         sy = 0;
@@ -463,8 +468,8 @@ static void objects_step(void) {
                     if (near3(pl.x, pl.y, 0, o->x, o->y, 0, M(3.3))) {
                         if (o->type == O_RING) score(50);
                         else { game_info.shield = game_info.shield + 25 > 100 ? 100 : game_info.shield + 25; say("SHIELD+"); }
-                        explode(o->x, o->y, o->z, M(3.5), 14);
-                        sound_event(SND_PICK);
+                        sparkle(o->x, o->y, o->z, M(3.5), 14);     // a sparkle, and a chime instead of a boom
+                        sound_event(SND_RING);
                         o->type = O_NONE;
                     }
                 }
@@ -540,6 +545,7 @@ static void boss_step(void) {
 
 void game_step(const game_in_t *in) {
     if (in->roll) { game_info.roll_on = !game_info.roll_on; say(game_info.roll_on ? "ROLL ON" : "ROLL OFF"); }
+    if (in->invert) { game_info.invert_on = !game_info.invert_on; say(game_info.invert_on ? "INVERT ON" : "INVERT OFF"); }
     if (in->numbers) game_info.numbers = !game_info.numbers;
     if (in->pause && (game_info.state == GS_PLAY)) game_info.paused = !game_info.paused;
     const bool fire_now = in->fire && !fire_was;

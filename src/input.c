@@ -54,6 +54,7 @@ void input_map(const input_raw_t *r, game_in_t *g) {
     g->pause = (key_new && k == 11) || ((pressed & GP_PLUS) && !(b & GP_MINUS));
     g->roll = (key_new && k == 0) || ((pressed & GP_MINUS) && !(b & GP_PLUS));
     g->numbers = (key_new && k == 8) || (pressed & GP_RSTICK);
+    g->invert = (key_new && k == 2) || (pressed & GP_LSTICK);
     last_key = k;
     last_buttons = b;
 }

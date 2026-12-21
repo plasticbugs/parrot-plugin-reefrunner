@@ -5,7 +5,7 @@
 #include <stdint.h>
 
 #define SOUND_BYTES 11          // the whole chip every list, and the noise's kind on the first
-enum { SND_SHOT, SND_BOOM, SND_BIGBOOM, SND_HURT, SND_PICK, SND_WARN, SND_TORP };
+enum { SND_SHOT, SND_BOOM, SND_BIGBOOM, SND_HURT, SND_PICK, SND_WARN, SND_TORP, SND_RING };
 void sound_init(void);
 void sound_event(int what);
 void sound_speed(int32_t q12);  // the skiff's speed, 0 (slow) .. 4096 (boosting): the hum's pitch

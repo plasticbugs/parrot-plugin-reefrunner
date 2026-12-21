@@ -18,6 +18,7 @@ The picture is flat-shaded 3D at 30 pictures a second.
 | Spin (turns shots away) | 5 | Y |
 | Pause | # | Start |
 | Camera roll on or off | 0 | Select |
+| Up and down swapped (inverted) or not | 2 | Left stick click |
 | Pictures a second on the TV | 8 | Right stick click |
 
 RESET, or both fire buttons and * held for 2 seconds (Select and Start on a USB pad), goes back to the cart's menu.

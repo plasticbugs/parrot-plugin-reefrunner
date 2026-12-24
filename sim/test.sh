@@ -148,7 +148,7 @@ tree() {
 # its note ('note "Saved"'), PSG bytes ('psg 9F'), MIDI ('midi 90 3C'). A
 # pattern that starts with ! must not show ('!psg.* F0').
 if wanted reefrun; then
-    run reefrun "$kit/src" --ms 3000 --script "500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy="
+    run reefrun "$kit/src" --ms 6000 --script "500:joy=up+fire 900:joy= 1200:key=5 1500:key= 2000:joy=fire2 2300:joy= 2600:key=# 2800:key= 3200:key=# 3400:key= 3600:key=0 3800:key= 4000:key=0 4200:key= 4400:key=8 4600:key= 5000:key=3 5800:key= 5900:snap=play"
     expect 'back to the menu'
 fi
 if wanted reefrun-usb; then

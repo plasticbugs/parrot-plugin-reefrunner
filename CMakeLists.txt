@@ -47,5 +47,5 @@ if(REEF_FAULT_TEST)
     set(REEF_NAME "Reef Runner Fault Test")
     set(REEF_FILE REEFFLT.CVP)
 endif()
-cvcart_plugin(reef_runner ID ${REEF_ID} NAME "${REEF_NAME}" VERSION 0.1.1 BY "Parrot Cart"
+cvcart_plugin(reef_runner ID ${REEF_ID} NAME "${REEF_NAME}" VERSION 0.1.2 BY "Parrot Cart"
               ICON src/icon.txt README README.md FILE ${REEF_FILE})
